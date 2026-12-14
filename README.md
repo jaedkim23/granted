@@ -2,6 +2,8 @@
 
 **Organizations:** University of San Diego, Elon University, Pepperdine University
 
+Please contact Jae Kim (jaedkim@sandiego.edu) for any general questions.
+
 **Project Funded by:** NSF
 
 _This material is based upon work supported by the National Science Foundation under Grant No. 2528426. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation._
@@ -76,4 +78,4 @@ Refer to Steps 1, 2, and 3 prescribed in Method 1.
 
 * **Step 4: Create Web Resources**
 
-TBD
+Please refer to the instructions provided in the [README](<turnkey/README.md>) in the **turnkey** directory. The instructions provide guidance on how to use the webpage templates for your own use. 
