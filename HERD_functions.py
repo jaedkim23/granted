@@ -11,7 +11,7 @@ from sqlalchemy import create_engine, text, bindparam
 import sys
 
 def get_year_id(year_in):
-    year_id_lookup = {'2024':26304, '2023': 25314, '2022': 24308, '2021': 23304, '2020':22311, '2019':21314}
+    year_id_lookup = {'2025':27308, '2024':26304, '2023': 25314, '2022': 24308, '2021': 23304, '2020':22311, '2019':21314}
     try:
         result = year_id_lookup[str(year_in)]
     except KeyError:
@@ -23,7 +23,7 @@ def get_key_from_value(val):
     Returns the first key in dictionary 'd' that has the value 'val'.
     Raises ValueError if the value is not found.
     """
-    d = {'2024':26304, '2023': 25314, '2022': 24308, '2021': 23304, '2020':22311, '2019':21314}
+    d = {'2025':27308, '2024':26304, '2023': 25314, '2022': 24308, '2021': 23304, '2020':22311, '2019':21314}
     for key, value in d.items():
         if value == val:
             return key
