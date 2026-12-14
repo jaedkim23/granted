@@ -2,9 +2,10 @@
 HERD Data Processing Script 
 Downloads and processes Higher Education R&D expenditure data from NSF NCSES
 Handles Tables 21, 22, 23, and 79 from the HERD survey data
+Table numbers changed in 2024 and on
 
 Author: USD ResDataNexus Team
-Last Updated: 2026-12-03
+Last Updated: 2026-12-14
 By: Jae Kim
 """
 
@@ -246,7 +247,7 @@ def get_or_create_institutions(inst_names, engine):
     return inst_lookup
 
 # ============================================================================
-# DATA INSERTION FUNCTIONS - TABLE 21 (TABLE 13 in 2024)
+# DATA INSERTION FUNCTIONS - TABLE 21 (TABLE 13 in 2024, 2025)
 # ============================================================================
 
 def insert_expenditure_data(df, inst_lookup, engine):
@@ -341,7 +342,6 @@ def insert_expenditure_data(df, inst_lookup, engine):
     conn.close()
     print(f"Inserted {inserted_count} expenditure records across {len(years_in_df)-1} years")
 
-
 def insert_ranking_data(df, inst_lookup, year, engine):
     """
     Insert R&D ranking data into herd_rank table.
@@ -384,53 +384,8 @@ def insert_ranking_data(df, inst_lookup, year, engine):
     conn.close()
     print(f"Inserted {inserted_count} ranking records")
 
-# def process_table_21(year_lookup):
-#     """
-#     Process Table 21: Higher education R&D expenditures, ranked by R&D expenditures.
-
-#     Args:
-#         year_lookup: year to process (e.g., 2023)
-#     """
-#     print(f"\n{'='*80}")
-#     print(f"Processing Table 21 for year {year_lookup}")
-#     print(f"{'='*80}\n")
-
-#     # Get year ID and build URL
-#     year_id = get_year_id(year_lookup)
-#     url = build_table_url(year_id, 13)
-
-#     # Download and parse Excel file
-#     df = download_excel_from_url(url)
-#     header_idx, title, rows_as_lists = parse_excel_headers(df, ["rank", "institution"])
-
-#     # Extract header and data
-#     top_row = rows_as_lists[2]
-#     header_idx = 2
-#     top_row = rows_as_lists[header_idx]
-#     start_rec = df.iloc[(header_idx + 1):].copy()
-
-#     # Clean and prepare data
-#     start_rec = clean_dataframe_columns(start_rec)
-#     start_rec.columns = top_row
-#     start_rec = convert_currency_columns_to_numeric(start_rec)
-
-#     # Database operations
-#     engine = create_db_engine()
-#     inst_names = start_rec['Institution'].unique().tolist()
-#     inst_lookup = get_or_create_institutions(inst_names, engine)
-
-#     # Insert expenditure and ranking data
-#     insert_expenditure_data(start_rec, inst_lookup, engine)
-
-#     years_in_df = [c for c in start_rec.columns if isinstance(c, (int, float))]
-#     rank_year = max(years_in_df)
-#     insert_ranking_data(start_rec, inst_lookup, rank_year, engine)
-
-#     engine.dispose()
-#     print(f"Table 21 processing complete\n")
-
 # ============================================================================
-# DATA INSERTION FUNCTIONS - TABLE 22 (TABLE 14 in 2024)
+# DATA INSERTION FUNCTIONS - TABLE 22 (TABLE 14 in 2024, 2025)
 # ============================================================================
 
 def insert_funding_source_data(df, inst_lookup, year, engine):
@@ -495,7 +450,7 @@ def insert_funding_source_data(df, inst_lookup, year, engine):
 
 
 # ============================================================================
-# DATA INSERTION FUNCTIONS - TABLE 23 (TABLE 15 in 2024)
+# DATA INSERTION FUNCTIONS - TABLE 23 (TABLE 15 in 2024, 2025)
 # ============================================================================
 
 def insert_funding_field_data(df, inst_lookup, year, engine):
@@ -560,7 +515,7 @@ def insert_funding_field_data(df, inst_lookup, year, engine):
 
 
 # ============================================================================
-# DATA INSERTION FUNCTIONS - TABLE 79 (TABLE 27 in 2024)
+# DATA INSERTION FUNCTIONS - TABLE 79 (TABLE 27 in 2024, 2025)
 # ============================================================================
 
 def insert_headcount_data(df, inst_lookup, state_lookup, year, engine):
